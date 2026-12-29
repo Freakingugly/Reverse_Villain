@@ -195,7 +195,39 @@ export const story: Record<string, StoryScene> = {
     id: 'chapter_five_reveal', chapter: 5, chapterTitle: 'Розділ 5. Той, хто пам’ятає', speaker: 'Незнайомець',
     text: '«Ти не був героєм тієї війни, Каелю. Ти був її останньою зброєю». За спиною незнайомця розчинилися двері храму. За ними чекали відповіді — і перша справжня ціна повернення.',
     choices: [
-      { id: 'act_one_end', label: 'Увійти до храму й завершити перший акт', next: 'chapter_five_reveal', effect: { flag: 'act_one_complete' } },
+      { id: 'act_one_end', label: 'Увійти до храму й завершити перший акт', next: 'chapter_six', effect: { flag: 'act_one_complete' } },
+    ],
+  },,
+
+  chapter_six: {
+    id: 'chapter_six', chapter: 6, chapterTitle: 'Розділ 6. Місто під містом', speaker: 'Оповідач', narration: 'third-person',
+    text: 'Під храмом відкрився спуск до міста, побудованого під самим Ейріном. Тут жили ті, кого офіційна історія оголосила зниклими. На стінах мерехтіли імена людей, яких Каель ще не зустрічав, але чия доля вже була вплетена в його повернення.',
+    choices: [
+      { id: 'seek_council', label: 'Знайти підземну раду й попросити аудієнції', next: 'chapter_six_council', effect: { flag: 'sought_underground_council' } },
+      { id: 'follow_child', label: 'Піти за дитиною, яка назвала тебе старим другом', next: 'chapter_six_child', effect: { flag: 'followed_memory_child' } },
+    ],
+  },
+  chapter_six_council: {
+    id: 'chapter_six_council', chapter: 6, chapterTitle: 'Розділ 6. Місто під містом', speaker: 'Голова ради',
+    text: '«Ми не боїмося твоєї сили, Каелю. Ми боїмося того, хто навчив тебе повертатися». Рада запропонувала угоду: одна відповідь за одну послугу. Міра тихо попросила не погоджуватися поспіхом.',
+    choices: [
+      { id: 'accept_bargain', label: 'Прийняти угоду ради', next: 'chapter_seven', effect: { flag: 'accepted_council_bargain' } },
+      { id: 'refuse_bargain', label: 'Відмовитися й шукати інший шлях', next: 'chapter_seven', effect: { flag: 'refused_council_bargain', character: 'mira', trust: 1 } },
+    ],
+  },
+  chapter_six_child: {
+    id: 'chapter_six_child', chapter: 6, chapterTitle: 'Розділ 6. Місто під містом', speaker: 'Дитина',
+    text: 'Дитина простягнула Каелю паперовий журавлик. Усередині був записаний короткий рядок: «Не дозволяй Мірі згадати сьому смерть». Коли Каель підвів очі, дитина вже зникла.',
+    choices: [
+      { id: 'show_note', label: 'Показати записку Мірі', next: 'chapter_seven', effect: { flag: 'shared_seventh_death_note', character: 'mira', trust: 2 } },
+      { id: 'hide_note', label: 'Приховати записку до слушного моменту', next: 'chapter_seven', effect: { flag: 'hid_seventh_death_note' } },
+    ],
+  },
+  chapter_seven: {
+    id: 'chapter_seven', chapter: 7, chapterTitle: 'Розділ 7. Борги душі', speaker: 'Оповідач', narration: 'third-person',
+    text: 'У підземному місті кожен мав борг, який не можна було сплатити грошима. Одні віддавали роки життя, інші — спогади, а дехто продавав можливість бути впізнаним близькими. Каель отримав перший рахунок за власне повернення.',
+    choices: [
+      { id: 'continue_debt', label: 'Дізнатися, хто виставив рахунок', next: 'chapter_seven', effect: { flag: 'chapter_seven_unlocked' } },
     ],
   },
 }
