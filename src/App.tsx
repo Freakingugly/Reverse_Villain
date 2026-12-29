@@ -4,6 +4,7 @@ import { deleteSave, loadGame, saveGame } from './engine/SaveManager'
 import type { StoryChoice, StoryState } from './types/story'
 
 const characterNames: Record<string, string> = { mira: 'Міра', trader: 'Торговець' }
+const characterPortraits: Record<string, string> = { mira: './images/characters/mira.svg', kael: './images/characters/kael.svg' }
 
 export default function App() {
   const [state, setState] = useState<StoryState>(() => recordCurrentScene(createInitialState()))
@@ -59,7 +60,7 @@ export default function App() {
     </section>
     <section className="story-card" aria-live="polite">
       <div className="scene-meta"><span>{scene.chapterTitle.toLocaleUpperCase('uk-UA')}</span><span>СЦЕНА {state.history.length}</span></div>
-      <div className="portrait-placeholder" aria-hidden="true"><span>{scene.character ? '✧' : '◈'}</span></div>
+      <div className={`portrait-placeholder scene-${scene.id}`} aria-hidden="true"><img src={characterPortraits[scene.character ?? 'kael']} alt="" /><div className="portrait-shade" /></div>
       <div className="dialogue">
         <div className="speaker">{scene.speaker}</div>
         {scene.narration && <div className="narration-tag">{scene.narration === 'first-person' ? 'ВНУТРІШНІЙ МОНОЛОГ' : 'ОПОВІДЬ'}</div>}
