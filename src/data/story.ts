@@ -268,7 +268,145 @@ export const story: Record<string, StoryScene> = {
     id: 'chapter_eleven', chapter: 11, chapterTitle: 'Розділ 11. Сім версій смерті', speaker: 'Оповідач', narration: 'third-person',
     text: 'Два портрети почали змінюватися, доки не стали одним. Каель побачив на полотні власне обличчя — і сім різних шрамів. Кожен відповідав одній версії його смерті. Тепер починалася частина історії, де навіть правда могла бути пасткою.',
     choices: [
-      { id: 'study_deaths', label: 'Дослідити сім версій власної смерті', next: 'chapter_eleven', effect: { flag: 'studied_seven_deaths' } },
+      { id: 'academy_route', label: 'Відкрити спогад про академію та зраду ордену', next: 'route_academy_12', requiresFlag: 'visited_academy', effect: { flag: 'route_academy' } },
+      { id: 'market_route', label: 'Розкрити чорний ринок чужих життів', next: 'route_market_12', requiresFlag: 'visited_market', effect: { flag: 'route_market' } },
+      { id: 'tower_route', label: 'Піти за голосом із розбитого дзвону', next: 'route_tower_12', requiresFlag: 'visited_tower', effect: { flag: 'route_tower' } },
     ],
   },
+  // Три довгі сюжетні маршрути. Вони зберігають різні таємниці та союзників
+  // до спільної події в п'ятнадцятому розділі.
+  route_academy_12: {
+    id: 'route_academy_12', chapter: 12, chapterTitle: 'Розділ 12. Попіл академії', speaker: 'Каель', narration: 'first-person', character: 'mira', background: './images/backgrounds/academy-ruins.svg',
+    text: 'Я повернувся до академії не через головний вхід, а крізь пролом у західній стіні. Під попелом знайшов список учнів, яких офіційно ніколи не існувало. Моє ім’я було викреслене сім разів. Міра впізнала почерк ректора — людини, яку вона вважала загиблою.',
+    choices: [
+      { id: 'academy_confront', label: 'Показати список Мірі й вимагати пояснень', next: 'route_academy_13', effect: { character: 'mira', trust: 1, flag: 'academy_shared_list' } },
+      { id: 'academy_hide', label: 'Приховати список і самостійно проникнути в архів', next: 'route_academy_13', effect: { flag: 'academy_secret_list' } },
+    ],
+  },
+  route_academy_13: {
+    id: 'route_academy_13', chapter: 13, chapterTitle: 'Розділ 13. Клятва попелу', speaker: 'Міра', character: 'mira', background: './images/backgrounds/academy-archive.svg',
+    text: 'За дверима архіву ми знайшли не документи, а кімнату з сімома порожніми кріслами. На кожному лежала форма Каеля з іншого життя. «Орден не просто приховав твої смерті, — сказала Міра. — Він щоразу обирав, ким ти маєш стати після повернення».',
+    choices: [
+      { id: 'academy_burn', label: 'Спалити архів, щоб орден не зміг повторити ритуал', next: 'route_academy_14', effect: { flag: 'academy_archive_burned' } },
+      { id: 'academy_preserve', label: 'Зберегти докази й забрати реєстр', next: 'route_academy_14', effect: { flag: 'academy_evidence_saved' } },
+    ],
+  },
+  route_academy_14: {
+    id: 'route_academy_14', chapter: 14, chapterTitle: 'Розділ 14. Ім’я з реєстру', speaker: 'Оповідач', narration: 'third-person', background: './images/backgrounds/academy-hall.svg',
+    text: 'Коли над академією пролунав сигнал тривоги, з підземелля вийшли колишні учні — тепер безликі мисливці ордену. Каель упізнав серед них власного наставника. Той назвав його не Каелем, а номером сім. Відступати було нікуди.',
+    choices: [
+      { id: 'academy_resist', label: 'Залишитися й прийняти бій', next: 'chapter_fifteen_convergence', effect: { flag: 'academy_resisted' } },
+      { id: 'academy_escape', label: 'Вивести Міру через таємний хід', next: 'chapter_fifteen_convergence', effect: { flag: 'academy_escaped' } },
+    ],
+  },
+  route_market_12: {
+    id: 'route_market_12', chapter: 12, chapterTitle: 'Розділ 12. Ринок без облич', speaker: 'Каель', narration: 'first-person', background: './images/backgrounds/underground-market.svg',
+    text: 'Чорний жетон нагрівся, щойно я ступив у провулок, якого не було на жодній карті. Тут торгували не речами, а іменами. Торговець, якого я зустрів раніше, виявився посередником між живими та тими, хто стер себе з історії.',
+    choices: [
+      { id: 'market_pay', label: 'Заплатити власним спогадом за ім’я замовника', next: 'route_market_13', effect: { flag: 'market_paid_memory' } },
+      { id: 'market_bargain', label: 'Обміняти чорний жетон на книгу боргів', next: 'route_market_13', requiresFlag: 'black_token', effect: { flag: 'market_book' } },
+    ],
+  },
+  route_market_13: {
+    id: 'route_market_13', chapter: 13, chapterTitle: 'Розділ 13. Борг за ім’я', speaker: 'Торговець', character: 'trader', background: './images/backgrounds/debt-vault.svg',
+    text: '«Ти думаєш, що повернення безкоштовне? — торговець розгорнув книгу. — Кожного разу хтось віддавав за тебе частину свого життя». На сторінці з ім’ям Міри не було суми. Лише дата, яка ще не настала.',
+    choices: [
+      { id: 'market_free_mira', label: 'Спробувати анулювати борг Міри', next: 'route_market_14', effect: { character: 'mira', trust: 2, flag: 'market_mira_debt' } },
+      { id: 'market_trace_buyer', label: 'Знайти того, хто купив твоє сьоме повернення', next: 'route_market_14', effect: { flag: 'market_traced_buyer' } },
+    ],
+  },
+  route_market_14: {
+    id: 'route_market_14', chapter: 14, chapterTitle: 'Розділ 14. Покупець долі', speaker: 'Оповідач', narration: 'third-person', background: './images/backgrounds/debt-vault.svg',
+    text: 'Сліди привели до аукціону, де лоти виставлялися ще до народження покупців. На помості лежала пам’ять про сьому смерть Каеля. За неї торгували двоє: людина з обличчям Міри та істота, що говорила голосом самого Каеля.',
+    choices: [
+      { id: 'market_bid', label: 'Зробити ставку й викрити покупця', next: 'chapter_fifteen_convergence', effect: { flag: 'market_exposed_buyer' } },
+      { id: 'market_steal', label: 'Викрасти лот і зникнути з аукціону', next: 'chapter_fifteen_convergence', effect: { flag: 'market_stole_memory' } },
+    ],
+  },
+  route_tower_12: {
+    id: 'route_tower_12', chapter: 12, chapterTitle: 'Розділ 12. Дзвін, що пам’ятає', speaker: 'Каель', narration: 'first-person', background: './images/backgrounds/bell-tower.svg',
+    text: 'Уламок дзвона відповів на мій дотик голосом, який я чув перед кожною смертю. Він назвав сім місць, де я прокидався після повернення. Перше було тут. Сьоме — ще не існувало.',
+    choices: [
+      { id: 'tower_answer', label: 'Відповісти голосу й дозволити йому вести', next: 'route_tower_13', effect: { flag: 'tower_followed_voice' } },
+      { id: 'tower_silence', label: 'Заткнути дзвін і розірвати зв’язок', next: 'route_tower_13', effect: { flag: 'tower_silenced_voice' } },
+    ],
+  },
+  route_tower_13: {
+    id: 'route_tower_13', chapter: 13, chapterTitle: 'Розділ 13. Сім відлунь', speaker: 'Невідомий голос', background: './images/backgrounds/echo-realm.svg',
+    text: 'Світ навколо розсипався на сім однакових вулиць. На кожній я побачив іншу версію себе: воїна, зрадника, втікача, цілителя, чудовисько, свідка й дитину. Вони не були спогадами. Кожен стверджував, що саме він — справжній Каель.',
+    choices: [
+      { id: 'tower_accept', label: 'Визнати всі сім версій частинами себе', next: 'route_tower_14', effect: { flag: 'tower_integrated_echoes' } },
+      { id: 'tower_reject', label: 'Знищити відлуння, щоб залишитися єдиним', next: 'route_tower_14', effect: { flag: 'tower_destroyed_echoes' } },
+    ],
+  },
+  route_tower_14: {
+    id: 'route_tower_14', chapter: 14, chapterTitle: 'Розділ 14. Той, хто дзвонить', speaker: 'Оповідач', narration: 'third-person', background: './images/backgrounds/echo-realm.svg',
+    text: 'На останній вулиці стояв дзвонар без обличчя. Він тримав мотузку, що тягнулася крізь небо до серця Ейріну. «Ти нарешті прийшов, — промовив він. — Тепер виріши, чи має місто пам’ятати всі твої смерті».',
+    choices: [
+      { id: 'tower_cut_rope', label: 'Перерізати мотузку й звільнити місто', next: 'chapter_fifteen_convergence', effect: { flag: 'tower_freed_city' } },
+      { id: 'tower_take_rope', label: 'Взяти мотузку у власні руки', next: 'chapter_fifteen_convergence', effect: { flag: 'tower_claimed_bell' } },
+    ],
+  },
+  chapter_fifteen_convergence: {
+    id: 'chapter_fifteen_convergence', chapter: 15, chapterTitle: 'Розділ 15. Три дороги, одна рана', speaker: 'Оповідач', narration: 'third-person', background: './images/backgrounds/eirin-night.svg',
+    text: 'Три різні дороги привели Каеля до однієї й тієї самої брами під містом. Але те, що він приніс із собою, було різним: попіл академії, борг чорного ринку або голос семи відлунь. Брама впізнала його — і відчинилася лише настільки, щоб показати нову загрозу.',
+    choices: [
+      { id: 'enter_gate', label: 'Увійти за браму й зустріти того, хто чекає', next: 'chapter_sixteen', effect: { flag: 'chapter_fifteen_complete' } },
+    ],
+  },
+  chapter_sixteen: {
+    id: 'chapter_sixteen', chapter: 16, chapterTitle: 'Розділ 16. Серце Ейріну', speaker: 'Невідомий', background: './images/backgrounds/eirin-core.svg',
+    text: 'За брамою не було ні храму, ні підземелля. Там билося серце міста — величезний кристал, у якому відбивалися всі версії Каеля. Біля нього стояла постать, що мала обличчя, яке він пам’ятав краще за власне. «Ти прийшов не вперше», — сказала вона.',
+    choices: [
+      { id: 'ask_identity', label: 'Запитати, ким насправді є ця постать', next: 'chapter_seventeen', effect: { flag: 'asked_core_identity' } },
+      { id: 'attack_core', label: 'Атакувати, не дозволивши їй знову керувати тобою', next: 'chapter_seventeen', effect: { flag: 'attacked_core_guardian' } },
+    ],
+  },
+  chapter_seventeen: {
+    id: 'chapter_seventeen', chapter: 17, chapterTitle: 'Розділ 17. Пам’ять як зброя', speaker: 'Оповідач', narration: 'third-person', background: './images/backgrounds/eirin-core.svg',
+    text: 'Кристал показав Каелю не минуле, а можливі наслідки його рішень. У кожному майбутньому хтось із близьких платив за його свободу. Тепер вибір більше не стосувався того, кому довіряти. Він стосувався того, яку правду світ зможе пережити.',
+    choices: [
+      { id: 'share_memory', label: 'Повернути людям їхні спогади, навіть якщо це зруйнує місто', next: 'chapter_eighteen', effect: { flag: 'shared_all_memories' } },
+      { id: 'keep_memory', label: 'Залишити спогади собі й захистити місто від правди', next: 'chapter_eighteen', effect: { flag: 'kept_all_memories' } },
+    ],
+  },
+  chapter_eighteen: {
+    id: 'chapter_eighteen', chapter: 18, chapterTitle: 'Розділ 18. Ціна свободи', speaker: 'Каель', narration: 'first-person', background: './images/backgrounds/eirin-core.svg',
+    text: 'Я зрозумів, що сьома смерть не була кінцем. Це був договір, який я колись уклав сам із собою, щоб зупинити істоту всередині серця міста. Але договір можна змінити — якщо знайти того, хто пам’ятає його справжню ціну.',
+    choices: [
+      { id: 'seek_mira_truth', label: 'Попросити Міру назвати ціну договору', next: 'chapter_nineteen', requiresFlag: 'mira_alliance', effect: { character: 'mira', trust: 1, flag: 'asked_mira_contract' } },
+      { id: 'seek_own_truth', label: 'Самостійно відновити останній спогад', next: 'chapter_nineteen', effect: { flag: 'recovered_contract_memory' } },
+    ],
+  },
+  chapter_nineteen: {
+    id: 'chapter_nineteen', chapter: 19, chapterTitle: 'Розділ 19. Перед останнім вибором', speaker: 'Міра', character: 'mira', background: './images/backgrounds/eirin-core.svg',
+    text: 'Міра поклала долоню на кристал. «Я не прошу тебе рятувати мене. Я прошу вперше вирішити не заради мене й не заради міста, а тому, що ти сам вважаєш правильним». Кристал тріснув, відкриваючи шлях до останнього рішення.',
+    choices: [
+      { id: 'final_truth', label: 'Дізнатися повну правду про сьому смерть', next: 'chapter_twenty', effect: { flag: 'final_truth_path' } },
+      { id: 'final_reset', label: 'Знищити механізм повернення назавжди', next: 'chapter_twenty', effect: { flag: 'final_reset_path' } },
+    ],
+  },
+  chapter_twenty: {
+    id: 'chapter_twenty', chapter: 20, chapterTitle: 'Розділ 20. Після долі', speaker: 'Оповідач', narration: 'third-person', background: './images/backgrounds/eirin-core.svg',
+    text: 'Перед Каелем постали всі ті, чиї долі торкнулися його повернень. Одні вимагали відповіді, інші — забуття. Місто завмерло, очікуючи рішення, яке більше не можна буде переграти.',
+    choices: [
+      { id: 'ending_with_mira', label: 'Обрати майбутнє, у якому Міра залишається поруч', next: 'ending_mira', requiresFlag: 'mira_alliance', effect: { flag: 'chose_mira_future' } },
+      { id: 'ending_alone', label: 'Обрати самотню свободу й зупинити цикл', next: 'ending_free', effect: { flag: 'chose_free_future' } },
+    ],
+  },
+  ending_mira: {
+    id: 'ending_mira', chapter: 21, chapterTitle: 'Фінал. Пам’ять двох', speaker: 'Міра', character: 'mira', background: './images/backgrounds/eirin-dawn.svg',
+    text: 'Коли кристал згас, Міра вперше забула одну зі своїх попередніх смертей — і вперше змогла уявити майбутнє, якого не було в жодному циклі. Каель залишився поруч не як зброя й не як боржник, а як людина, що нарешті зробила власний вибір.',
+    choices: [
+      { id: 'restart_mira', label: 'Почати нову історію з цим фіналом у пам’яті', next: 'opening', effect: { flag: 'ending_mira_seen' } },
+    ],
+  },
+  ending_free: {
+    id: 'ending_free', chapter: 21, chapterTitle: 'Фінал. Місто без циклу', speaker: 'Каель', narration: 'first-person', background: './images/backgrounds/eirin-dawn.svg',
+    text: 'Я знищив серце механізму й відпустив усі імена, які тримав у собі. Місто прокинулося без чужих спогадів. Міра стояла на мосту, але цього разу я не став просити її йти за мною. Вперше доля не знала мого наступного кроку.',
+    choices: [
+      { id: 'restart_free', label: 'Почати нову історію з цим фіналом у пам’яті', next: 'opening', effect: { flag: 'ending_free_seen' } },
+    ],
+  },
+
 }
