@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-label="academy-ruins">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#111827"/><stop offset="1" stop-color="#080d18"/></linearGradient><radialGradient id="aura"><stop stop-color="#a58b74" stop-opacity=".55"/><stop offset="1" stop-color="#a58b74" stop-opacity="0"/></radialGradient><linearGradient id="stone" x2="0" y2="1"><stop stop-color="#536078"/><stop offset="1" stop-color="#141b2a"/></linearGradient><filter id="blur"><feGaussianBlur stdDeviation="24"/></filter></defs>
+<rect width="1200" height="680" fill="url(#sky)"/><ellipse cx="790" cy="210" rx="430" ry="270" fill="url(#aura)" filter="url(#blur)"/><circle cx="900" cy="140" r="62" fill="#a58b74" opacity=".2"/>
+<path d="M0 470L120 380 205 430 320 300 410 430 520 350 650 440 760 315 860 430 980 340 1100 420 1200 350V680H0Z" fill="#0a101c" opacity=".88"/>
+<path d="M0 560Q250 490 450 555T850 535T1200 520V680H0Z" fill="#080d16"/>
+<g fill="url(#stone)" stroke="#a58b74" stroke-opacity=".22" stroke-width="3"><path d="M100 540V300L150 240 200 300V540Z"/><path d="M250 540V360L305 285 360 360V540Z"/><path d="M900 540V330L960 250 1020 330V540Z"/><path d="M1050 540V390L1100 320 1150 390V540Z"/></g>
+<g fill="none" stroke="#a58b74" stroke-opacity=".4" stroke-width="4"><path d="M130 540V330Q150 270 170 330V540"/><path d="M930 540V360Q960 280 990 360V540"/><path d="M280 540V390Q305 320 330 390V540"/></g>
+<g fill="#a58b74" opacity=".7"><circle cx="180" cy="180" r="3"/><circle cx="420" cy="230" r="2"/><circle cx="650" cy="150" r="3"/><circle cx="1080" cy="210" r="2"/><circle cx="740" cy="380" r="2"/></g>
+<path d="M0 610Q250 570 480 615T920 600T1200 590" fill="none" stroke="#a58b74" stroke-opacity=".2" stroke-width="2"/>
+<text x="48" y="635" fill="#dbe4fa" opacity=".18" font-family="serif" font-size="20" letter-spacing="6">ACADEMY-RUINS</text></svg>
