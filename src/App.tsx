@@ -53,14 +53,14 @@ export default function App() {
       <button onClick={showHistory}>Історія діалогів</button>
       <button onClick={restart}>Почати спочатку</button>
     </nav>}
-    <section className="hero">
+    <section className="hero"><img className="hero-backdrop" src="./images/backgrounds/eirin-night.svg" alt="" />
       <div className="eyebrow">AN ORIGINAL INTERACTIVE VISUAL NOVEL</div>
       <h1>ПІСЛЯ<br/><em>ПЕРЕРОДЖЕННЯ</em></h1>
       <p className="tagline">Кожне повернення має свою ціну.</p>
     </section>
     <section className="story-card" aria-live="polite">
       <div className="scene-meta"><span>{scene.chapterTitle.toLocaleUpperCase('uk-UA')}</span><span>СЦЕНА {state.history.length}</span></div>
-      <div className={`portrait-placeholder scene-${scene.id}`} aria-hidden="true"><img src={characterPortraits[scene.character ?? 'kael']} alt="" /><div className="portrait-shade" /></div>
+      <div className={`portrait-placeholder scene-${scene.id}`} aria-hidden="true"><img src={characterPortraits[scene.character ?? 'kael'] ?? characterPortraits.kael} alt="" /><div className="portrait-shade" /></div>
       <div className="dialogue">
         <div className="speaker">{scene.speaker}</div>
         {scene.narration && <div className="narration-tag">{scene.narration === 'first-person' ? 'ВНУТРІШНІЙ МОНОЛОГ' : 'ОПОВІДЬ'}</div>}
