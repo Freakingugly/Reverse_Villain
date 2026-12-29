@@ -103,8 +103,10 @@ export const story: Record<string, StoryScene> = {
     id: 'fight', chapter: 1, chapterTitle: 'Розділ 1. Місто, яке забуло', speaker: 'Оповідач', narration: 'third-person',
     text: 'З темряви вийшов вартовий із маскою без отворів для очей. Він не атакував одразу — лише повторив рух Каеля з точністю дзеркала. Це була не звичайна сутичка.',
     choices: [
-      { id: 'analyze', label: 'Вивчити рухи супротивника', next: 'investigation', effect: { flag: 'analyzed_enemy' } },
-      { id: 'strike', label: 'Атакувати першим', next: 'investigation', effect: { flag: 'struck_first' } },
+      { id: 'analyze', label: 'Вивчити ритм і слабкі місця супротивника', next: 'investigation', effect: { flag: 'analyzed_enemy', character: 'mira', trust: 1 } },
+      { id: 'defend', label: 'Зайняти оборонну позицію', next: 'investigation', effect: { flag: 'defended_first_clash' } },
+      { id: 'strike', label: 'Атакувати першим', next: 'investigation', effect: { flag: 'struck_first', character: 'mira', trust: -1 } },
+      { id: 'special', label: 'Використати забуту особливу техніку', next: 'investigation', effect: { flag: 'awakened_technique' } },
       { id: 'talk', label: 'Спробувати зупинити бій словами', next: 'doubt', effect: { flag: 'chose_mercy' } },
     ],
   },
@@ -136,7 +138,32 @@ export const story: Record<string, StoryScene> = {
     id: 'chapter_two', chapter: 2, chapterTitle: 'Розділ 2. Ціна пам’яті', speaker: 'Оповідач', narration: 'third-person',
     text: 'За міською брамою починалася територія, якої не було на картах. Каель знав: наступна відповідь наблизить його до правди — або забере останнє, що залишилося від нього самого. Далі історія розгалужуватиметься залежно від того, кому він довірився.',
     choices: [
-      { id: 'continue', label: 'Розпочати наступний розділ', next: 'chapter_two', effect: { flag: 'chapter_two_unlocked' } },
+      { id: 'archive_path', label: 'Дослідити підземний архів', next: 'chapter_two_archive', effect: { flag: 'ch2_archive_path' } },
+      { id: 'ruins_path', label: 'Піти коротшим шляхом крізь руїни', next: 'chapter_two_ruins', effect: { flag: 'ch2_ruins_path' } },
+    ],
+  },,
+
+  chapter_two_archive: {
+    id: 'chapter_two_archive', chapter: 2, chapterTitle: 'Розділ 2. Ціна пам’яті', speaker: 'Каель', narration: 'first-person',
+    text: 'Архів був наповнений скляними капсулами. У кожній зберігався чийсь спогад — перший поцілунок, остання розмова, обіцянка, яку ніхто не виконав. Я знайшов капсулу зі своїм ім’ям. Усередині була Міра, але вона виглядала так, ніби знала мене все життя.',
+    choices: [
+      { id: 'open_memory', label: 'Відкрити капсулу й побачити спогад', next: 'chapter_three', effect: { flag: 'saw_mira_memory', character: 'mira', closeness: 2 } },
+      { id: 'leave_memory', label: 'Не торкатися чужої пам’яті', next: 'chapter_three', effect: { flag: 'respected_memory', character: 'mira', trust: 1 } },
+    ],
+  },
+  chapter_two_ruins: {
+    id: 'chapter_two_ruins', chapter: 2, chapterTitle: 'Розділ 2. Ціна пам’яті', speaker: 'Оповідач', narration: 'third-person',
+    text: 'У руїнах на Каеля чекала істота з порожнім обличчям. Вона заговорила голосом людини, яку він колись любив: «Ти знову обереш не того». Міра стала між ними, хоча її руки тремтіли.',
+    choices: [
+      { id: 'protect_mira', label: 'Захистити Міру й прийняти удар на себе', next: 'chapter_three', effect: { flag: 'protected_mira', character: 'mira', affection: 1, trust: 2, saveCharacter: 'mira' } },
+      { id: 'retreat', label: 'Відступити й не розкривати своїх сил', next: 'chapter_three', effect: { flag: 'retreated_from_ruins', character: 'mira', trust: -1 } },
+    ],
+  },
+  chapter_three: {
+    id: 'chapter_three', chapter: 3, chapterTitle: 'Розділ 3. Дзеркало намірів', speaker: 'Оповідач', narration: 'third-person',
+    text: 'Коли світанок торкнувся руїн, Каель побачив на власній руці новий знак. Тепер він знав: його повернення пов’язане не лише з минулим, а й з майбутнім, яке ще можна змінити. Та хтось уже почав полювання.',
+    choices: [
+      { id: 'chapter_three_continue', label: 'Продовжити історію', next: 'chapter_three', effect: { flag: 'chapter_three_unlocked' } },
     ],
   },
 }
