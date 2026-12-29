@@ -100,7 +100,7 @@ export const story: Record<string, StoryScene> = {
     ],
   },
   fight: {
-    id: 'fight', chapter: 1, chapterTitle: 'Розділ 1. Місто, яке забуло', speaker: 'Оповідач', narration: 'third-person',
+    id: 'fight', battle: true, chapter: 1, chapterTitle: 'Розділ 1. Місто, яке забуло', speaker: 'Оповідач', narration: 'third-person',
     text: 'З темряви вийшов вартовий із маскою без отворів для очей. Він не атакував одразу — лише повторив рух Каеля з точністю дзеркала. Це була не звичайна сутичка.',
     choices: [
       { id: 'analyze', label: 'Вивчити ритм і слабкі місця супротивника', next: 'investigation', effect: { flag: 'analyzed_enemy', character: 'mira', trust: 1 } },
