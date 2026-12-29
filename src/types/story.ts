@@ -48,4 +48,5 @@ export interface StoryScene {
   narration?: 'first-person' | 'third-person'
   character?: CharacterId
   choices: StoryChoice[]
+  battle?: boolean
 }
