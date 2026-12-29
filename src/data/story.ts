@@ -251,8 +251,24 @@ export const story: Record<string, StoryScene> = {
     id: 'chapter_nine', chapter: 9, chapterTitle: 'Розділ 9. Чужа обіцянка', speaker: 'Оповідач', narration: 'third-person',
     text: 'У глибині кварталу на них чекала людина, яка знала обіцянку, дану Каелем у попередньому житті. Вона назвала її з точністю до слова. Тепер навіть Міра не могла заперечувати: хтось зберігав усі версії їхньої історії.',
     choices: [
-      { id: 'face_witness', label: 'Зустрітися зі свідком і почути його умови', next: 'chapter_nine', effect: { flag: 'met_old_witness' } },
-      { id: 'protect_secret', label: 'Забрати Міру й не розкривати минуле', next: 'chapter_nine', effect: { character: 'mira', trust: 1, flag: 'protected_shared_secret' } },
+      { id: 'face_witness', label: 'Зустрітися зі свідком і почути його умови', next: 'chapter_ten', effect: { flag: 'met_old_witness' } },
+      { id: 'protect_secret', label: 'Забрати Міру й не розкривати минуле', next: 'chapter_ten', effect: { character: 'mira', trust: 1, flag: 'protected_shared_secret' } },
+    ],
+  },,
+
+  chapter_ten: {
+    id: 'chapter_ten', chapter: 10, chapterTitle: 'Розділ 10. Підміна', speaker: 'Незнайомець',
+    text: '«Ви шукаєте того, хто переписує пам’ять, але не помітили, що одна людина поруч із вами вже давно не та, ким здається». Незнайомець поклав на стіл два однакові портрети Міри. На одному її очі були сріблясті, на іншому — майже чорні.',
+    choices: [
+      { id: 'compare_portraits', label: 'Уважно порівняти обидва портрети', next: 'chapter_eleven', effect: { flag: 'noticed_portrait_difference' } },
+      { id: 'ask_mira', label: 'Запитати Міру, який портрет справжній', next: 'chapter_eleven', effect: { character: 'mira', trust: 1, flag: 'asked_mira_directly' } },
+    ],
+  },
+  chapter_eleven: {
+    id: 'chapter_eleven', chapter: 11, chapterTitle: 'Розділ 11. Сім версій смерті', speaker: 'Оповідач', narration: 'third-person',
+    text: 'Два портрети почали змінюватися, доки не стали одним. Каель побачив на полотні власне обличчя — і сім різних шрамів. Кожен відповідав одній версії його смерті. Тепер починалася частина історії, де навіть правда могла бути пасткою.',
+    choices: [
+      { id: 'study_deaths', label: 'Дослідити сім версій власної смерті', next: 'chapter_eleven', effect: { flag: 'studied_seven_deaths' } },
     ],
   },
 }
