@@ -5,7 +5,22 @@ import type { StoryChoice, StoryState } from './types/story'
 import Battle from './components/Battle'
 
 const characterNames: Record<string, string> = { mira: 'Міра', trader: 'Торговець' }
-const characterPortraits: Record<string, string> = { mira: './images/characters/mira.svg', kael: './images/characters/kael.svg' }
+const characterPortraits: Record<string, string> = { mira: './images/characters/mira-neutral.svg', kael: './images/characters/kael-neutral.svg' }
+const scenePortraits: Record<string, string> = {
+  mira_gate: './images/characters/mira-neutral.svg',
+  mira_courtyard: './images/characters/mira-neutral.svg',
+  rooftop: './images/characters/mira-neutral.svg',
+  truth: './images/characters/mira-neutral.svg',
+  chapter_four: './images/characters/mira-sad.svg',
+  chapter_four_confession: './images/characters/mira-sad.svg',
+  chapter_eight_memory: './images/characters/mira-sad.svg',
+  chapter_nineteen: './images/characters/mira-neutral.svg',
+  ending_mira: './images/characters/mira-smile.svg',
+  route_academy_12: './images/characters/mira-neutral.svg',
+  chapter_fifteen_convergence: './images/characters/kael-angry.svg',
+  chapter_seventeen: './images/characters/kael-angry.svg',
+  ending_free: './images/characters/kael-smile.svg',
+}
 
 export default function App() {
   const [state, setState] = useState<StoryState>(() => recordCurrentScene(createInitialState()))
@@ -64,7 +79,7 @@ export default function App() {
     </section>
     <section className="story-card" aria-live="polite">
       <div className="scene-meta"><span>{scene.chapterTitle.toLocaleUpperCase('uk-UA')}</span><span>СЦЕНА {state.history.length}</span></div>
-      <div className={`portrait-placeholder scene-${scene.id}`} aria-hidden="true" style={scene.background ? { backgroundImage: `linear-gradient(0deg, #10182799, #10182722), url("${scene.background}")` } : undefined}><img src={characterPortraits[scene.character ?? 'kael'] ?? characterPortraits.kael} alt="" /><div className="portrait-shade" /></div>
+      <div className={`portrait-placeholder scene-${scene.id}`} aria-hidden="true" style={scene.background ? { backgroundImage: `linear-gradient(0deg, #10182799, #10182722), url("${scene.background}")` } : undefined}><img src={scenePortraits[scene.id] ?? characterPortraits[scene.character ?? 'kael'] ?? characterPortraits.kael} alt="" /><div className="portrait-shade" /></div>
       <div className="dialogue">
         <div className="speaker">{scene.speaker}</div>
         {scene.narration && <div className="narration-tag">{scene.narration === 'first-person' ? 'ВНУТРІШНІЙ МОНОЛОГ' : 'ОПОВІДЬ'}</div>}
