@@ -49,4 +49,5 @@ export interface StoryScene {
   character?: CharacterId
   choices: StoryChoice[]
   battle?: boolean
+  background?: string
 }
