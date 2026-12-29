@@ -152,7 +152,7 @@ export const story: Record<string, StoryScene> = {
     ],
   },
   chapter_two_ruins: {
-    id: 'chapter_two_ruins', chapter: 2, chapterTitle: 'Розділ 2. Ціна пам’яті', speaker: 'Оповідач', narration: 'third-person',
+    id: 'chapter_two_ruins', battle: true, chapter: 2, chapterTitle: 'Розділ 2. Ціна пам’яті', speaker: 'Оповідач', narration: 'third-person',
     text: 'У руїнах на Каеля чекала істота з порожнім обличчям. Вона заговорила голосом людини, яку він колись любив: «Ти знову обереш не того». Міра стала між ними, хоча її руки тремтіли.',
     choices: [
       { id: 'protect_mira', label: 'Захистити Міру й прийняти удар на себе', next: 'chapter_three', effect: { flag: 'protected_mira', character: 'mira', affection: 1, trust: 2, saveCharacter: 'mira' } },
@@ -292,7 +292,7 @@ export const story: Record<string, StoryScene> = {
     ],
   },
   route_academy_14: {
-    id: 'route_academy_14', chapter: 14, chapterTitle: 'Розділ 14. Ім’я з реєстру', speaker: 'Оповідач', narration: 'third-person', background: './images/backgrounds/academy-hall.svg',
+    id: 'route_academy_14', battle: true, chapter: 14, chapterTitle: 'Розділ 14. Ім’я з реєстру', speaker: 'Оповідач', narration: 'third-person', background: './images/backgrounds/academy-hall.svg',
     text: 'Коли над академією пролунав сигнал тривоги, з підземелля вийшли колишні учні — тепер безликі мисливці ордену. Каель упізнав серед них власного наставника. Той назвав його не Каелем, а номером сім. Відступати було нікуди.',
     choices: [
       { id: 'academy_resist', label: 'Залишитися й прийняти бій', next: 'chapter_fifteen_convergence', effect: { flag: 'academy_resisted' } },
@@ -359,7 +359,15 @@ export const story: Record<string, StoryScene> = {
     text: 'За брамою не було ні храму, ні підземелля. Там билося серце міста — величезний кристал, у якому відбивалися всі версії Каеля. Біля нього стояла постать, що мала обличчя, яке він пам’ятав краще за власне. «Ти прийшов не вперше», — сказала вона.',
     choices: [
       { id: 'ask_identity', label: 'Запитати, ким насправді є ця постать', next: 'chapter_seventeen', effect: { flag: 'asked_core_identity' } },
-      { id: 'attack_core', label: 'Атакувати, не дозволивши їй знову керувати тобою', next: 'chapter_seventeen', effect: { flag: 'attacked_core_guardian' } },
+      { id: 'attack_core', label: 'Атакувати, не дозволивши їй знову керувати тобою', next: 'chapter_sixteen_battle', effect: { flag: 'attacked_core_guardian' } },
+    ],
+  },
+  chapter_sixteen_battle: {
+    id: 'chapter_sixteen_battle', battle: true, chapter: 16, chapterTitle: 'Розділ 16. Серце Ейріну', speaker: 'Оповідач', narration: 'third-person', background: './images/backgrounds/eirin-core.svg',
+    text: 'Постать розірвала тишу одним рухом. Кристал випустив із себе уламки чужих життів, і кожен із них набув форми воїна. Каель упізнав у супротивнику власну силу — ту, яку колись замкнув у серці міста. Тепер доведеться здолати не лише охоронця, а й себе.',
+    choices: [
+      { id: 'core_overcome', label: 'Перемогти охоронця й розірвати його зв’язок із кристалом', next: 'chapter_seventeen', effect: { flag: 'core_guardian_defeated' } },
+      { id: 'core_survive', label: 'Витримати натиск і знайти слабкість охоронця', next: 'chapter_seventeen', effect: { flag: 'core_guardian_survived' } },
     ],
   },
   chapter_seventeen: {
