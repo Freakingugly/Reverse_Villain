@@ -5,6 +5,25 @@ import type { StoryChoice, StoryState } from './types/story'
 import Battle from './components/Battle'
 
 const characterNames: Record<string, string> = { mira: 'Міра', trader: 'Торговець' }
+const sceneBackgrounds: Record<string, string> = {
+  opening: './images/backgrounds/eirin-night.svg', gate: './images/backgrounds/academy-ruins.svg',
+  market: './images/backgrounds/underground-market.svg', tower: './images/backgrounds/bell-tower.svg',
+  mira_gate: './images/backgrounds/academy-ruins.svg', mira_courtyard: './images/backgrounds/academy-ruins.svg',
+  trader: './images/backgrounds/underground-market.svg', map: './images/backgrounds/academy-archive.svg',
+  rooftop: './images/backgrounds/eirin-night.svg', bell: './images/backgrounds/bell-tower.svg',
+  truth: './images/backgrounds/academy-archive.svg', doubt: './images/backgrounds/eirin-night.svg',
+  fight: './images/backgrounds/academy-ruins.svg', investigation: './images/backgrounds/academy-archive.svg',
+  alliance: './images/backgrounds/eirin-night.svg', lonely_end: './images/backgrounds/eirin-night.svg',
+  chapter_two: './images/backgrounds/academy-archive.svg', chapter_two_archive: './images/backgrounds/academy-archive.svg',
+  chapter_two_ruins: './images/backgrounds/academy-ruins.svg', chapter_three: './images/backgrounds/academy-ruins.svg',
+  chapter_four: './images/backgrounds/academy-archive.svg', chapter_four_confession: './images/backgrounds/bell-tower.svg',
+  chapter_five: './images/backgrounds/academy-ruins.svg', chapter_five_reveal: './images/backgrounds/academy-hall.svg',
+  chapter_six: './images/backgrounds/underground-market.svg', chapter_six_council: './images/backgrounds/debt-vault.svg',
+  chapter_six_child: './images/backgrounds/underground-market.svg', chapter_seven: './images/backgrounds/debt-vault.svg',
+  chapter_eight: './images/backgrounds/academy-ruins.svg', chapter_eight_memory: './images/backgrounds/academy-archive.svg',
+  chapter_nine: './images/backgrounds/debt-vault.svg', chapter_ten: './images/backgrounds/echo-realm.svg',
+  chapter_eleven: './images/backgrounds/echo-realm.svg',
+}
 const characterPortraits: Record<string, string> = { mira: './images/characters/mira-main.webp', trader: './images/characters/trader.svg', kael: './images/characters/kael-main.webp' }
 const scenePortraits: Record<string, string> = {
   mira_gate: './images/characters/mira-main.webp',
@@ -79,7 +98,7 @@ export default function App() {
     </section>
     <section className="story-card" aria-live="polite">
       <div className="scene-meta"><span>{scene.chapterTitle.toLocaleUpperCase('uk-UA')}</span><span>СЦЕНА {state.history.length}</span></div>
-      <div className={`portrait-placeholder scene-${scene.id}`} aria-hidden="true" style={scene.background ? { backgroundImage: `linear-gradient(0deg, #10182799, #10182722), url("${scene.background}")` } : undefined}><img src={scenePortraits[scene.id] ?? characterPortraits[scene.character ?? 'kael'] ?? characterPortraits.kael} alt="" /><div className="portrait-shade" /></div>
+      <div className={`portrait-placeholder scene-${scene.id}`} aria-hidden="true" style={{ backgroundImage: `linear-gradient(0deg, #10182799, #10182722), url("${scene.background ?? sceneBackgrounds[scene.id] ?? "./images/backgrounds/eirin-night.svg"}")` }}><img src={scenePortraits[scene.id] ?? characterPortraits[scene.character ?? 'kael'] ?? characterPortraits.kael} alt="" /><div className="portrait-shade" /></div>
       <div className="dialogue">
         <div className="speaker">{scene.speaker}</div>
         {scene.narration && <div className="narration-tag">{scene.narration === 'first-person' ? 'ВНУТРІШНІЙ МОНОЛОГ' : 'ОПОВІДЬ'}</div>}
