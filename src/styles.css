@@ -44,3 +44,32 @@
 .battle-hint{font-size:9px;color:#9eabc5;text-align:center;margin:10px 0 0}
 @keyframes enemyHit{0%,100%{transform:translateX(0);filter:brightness(1)}25%{transform:translateX(-9px);filter:brightness(2)}60%{transform:translateX(7px)}}
 @media(max-width:390px){.battle-duel{grid-template-columns:1fr .8fr;gap:7px}.combatant{padding:7px}.tactical-actions button{padding:9px}.enemy-intent{font-size:8px}}
+
+
+/* Mobile combat controls: prevent labels from overflowing their cards. */
+.tactical-actions{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px}
+.tactical-actions button{width:100%;min-width:0;min-height:82px;display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;row-gap:4px;align-content:center;justify-items:start;padding:12px 10px;white-space:normal;overflow:hidden;line-height:1.25}
+.tactical-actions button b{grid-column:2;grid-row:1;font-size:clamp(13px,3.8vw,16px);font-weight:800;line-height:1.25;text-align:left;min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal}
+.tactical-actions button small{grid-column:2;grid-row:2;font-size:clamp(9px,2.8vw,11px);line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.tactical-actions button:not(:has(b)){font-size:14px}
+.tactical-actions button::first-letter{font-size:20px}
+.battle-board{position:relative;isolation:isolate;overflow:hidden;background-color:#101827;background-image:linear-gradient(180deg,#0b1220c9 0%,#101827d9 48%,#0b1220ed 100%),url('/images/backgrounds/echo-realm.svg');background-size:cover;background-position:center;background-repeat:no-repeat}
+.battle-board>*{position:relative;z-index:1}
+.battle-board:before{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 28%,#8b75d52e,transparent 55%),linear-gradient(90deg,#080e1b44,transparent 50%,#080e1b44)}
+.battle-duel{align-items:stretch}
+.combatant{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.enemy-art,.player-emblem{flex:1;min-height:145px}
+.combatant-name{overflow-wrap:anywhere;line-height:1.25}
+@media(max-width:480px){
+ .battle-board{padding:12px}
+ .tactical-actions{gap:8px}
+ .tactical-actions button{min-height:76px;padding:10px 8px;grid-template-columns:25px minmax(0,1fr);column-gap:6px}
+ .tactical-actions button b{font-size:clamp(12px,3.6vw,15px)}
+ .tactical-actions button small{font-size:9px}
+ .battle-duel{grid-template-columns:minmax(0,1fr) minmax(0,.82fr)}
+ .combatant-name{font-size:11px}
+}
+@media(max-width:350px){
+ .tactical-actions{grid-template-columns:1fr}
+ .tactical-actions button{min-height:66px;grid-template-columns:28px minmax(0,1fr)}
+}
