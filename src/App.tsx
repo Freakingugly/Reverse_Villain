@@ -1,54 +1,76 @@
 import { useEffect, useState } from 'react'
-
-type Choice = { label: string; next: string; flag?: string }
-type Scene = { speaker: string; text: string; choices: Choice[] }
-
-const story: Record<string, Scene> = {
-  opening: { speaker: 'Оповідач', text: 'Місто прокидалося під холодним дощем. Ти повернувся сюди не заради спокою — минуле знову знайшло тебе.', choices: [{ label: 'Увійти до академії', next: 'academy', flag: 'entered_academy' }, { label: 'Оглянути порожню вулицю', next: 'street', flag: 'searched_street' }] },
-  academy: { speaker: 'Незнайомець', text: '«Ти запізнився», — промовив голос із темряви. Незнайомець уважно стежив за кожним твоїм рухом.', choices: [{ label: 'Запитати, хто він', next: 'meeting' }, { label: 'Зберігати мовчання', next: 'silence' }] },
-  street: { speaker: 'Оповідач', text: 'На мокрому асфальті виднівся дивний знак. Хтось залишив його зовсім недавно.', choices: [{ label: 'Дослідити знак', next: 'meeting' }, { label: 'Не ризикувати', next: 'silence' }] },
-  meeting: { speaker: 'Незнайомець', text: '«Тоді доведеться почати з самого початку». Його слова звучали як попередження — або запрошення.', choices: [{ label: 'Повернутися до прологу', next: 'opening' }] },
-  silence: { speaker: 'Оповідач', text: 'Мовчання іноді говорить більше за слова. Але цього разу воно лише відклало неминучу зустріч.', choices: [{ label: 'Повернутися до прологу', next: 'opening' }] },
-}
-const SAVE_KEY = 'reverse-villain-save-v1'
+import { createInitialState, getAvailableChoices, getScene, makeChoice, recordCurrentScene } from './engine/StoryEngine'
+import { deleteSave, loadGame, saveGame } from './engine/SaveManager'
+import type { StoryChoice, StoryState } from './types/story'
 
 export default function App() {
-  const [sceneId, setSceneId] = useState('opening')
-  const [history, setHistory] = useState<string[]>([])
-  const [flags, setFlags] = useState<string[]>([])
+  const [state, setState] = useState<StoryState>(() => recordCurrentScene(createInitialState()))
   const [menuOpen, setMenuOpen] = useState(false)
-  const scene = story[sceneId]
+  const [ready, setReady] = useState(false)
+  const scene = getScene(state.sceneId)
+  const choices = getAvailableChoices(scene, state)
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(SAVE_KEY)
-      if (!raw) return
-      const data = JSON.parse(raw) as { sceneId?: string; history?: string[]; flags?: string[] }
-      if (data.sceneId && story[data.sceneId]) setSceneId(data.sceneId)
-      if (Array.isArray(data.history)) setHistory(data.history)
-      if (Array.isArray(data.flags)) setFlags(data.flags)
-    } catch { localStorage.removeItem(SAVE_KEY) }
+    const saved = loadGame()
+    if (saved) setState(recordCurrentScene(saved))
+    setReady(true)
   }, [])
 
   const save = () => {
-    localStorage.setItem(SAVE_KEY, JSON.stringify({ sceneId, history, flags }))
+    saveGame(state)
     window.alert('Прогрес збережено на цьому пристрої.')
   }
-  const choose = (choice: Choice) => {
-    setHistory(old => [...old, sceneId])
-    if (choice.flag) setFlags(old => [...new Set([...old, choice.flag!])])
-    setSceneId(choice.next)
+
+  const choose = (choice: StoryChoice) => {
+    setState(previous => recordCurrentScene(makeChoice(recordCurrentScene(previous), choice)))
   }
+
   const restart = () => {
-    if (!window.confirm('Почати історію спочатку?')) return
-    localStorage.removeItem(SAVE_KEY); setSceneId('opening'); setHistory([]); setFlags([])
+    if (!window.confirm('Почати історію спочатку? Поточне збереження буде видалено.')) return
+    deleteSave()
+    setState(recordCurrentScene(createInitialState()))
+    setMenuOpen(false)
+  }
+
+  const showHistory = () => {
+    const transcript = state.history.map(entry => `${entry.speaker}: ${entry.text}`).join('\\n\\n')
+    window.alert(transcript || 'Історія поки порожня.')
   }
 
   return <main className="app-shell">
-    <header className="topbar"><a className="brand" href="./">RV<span>·</span></a><div className="top-actions"><button className="quiet-button" onClick={save}>Зберегти</button><button className="menu-button" onClick={() => setMenuOpen(v => !v)} aria-expanded={menuOpen}>☰</button></div></header>
-    {menuOpen && <nav className="menu-panel"><button onClick={save}>Зберегти прогрес</button><button onClick={() => window.alert(history.length ? history.map(id => story[id].text).join('\n\n') : 'Історія поки порожня.')}>Історія діалогів</button><button onClick={restart}>Почати спочатку</button></nav>}
-    <section className="hero"><div className="eyebrow">INTERACTIVE VISUAL NOVEL</div><h1>REVERSE<br/><em>VILLAIN</em></h1><p className="tagline">Доля не написана наперед.</p></section>
-    <section className="story-card" aria-live="polite"><div className="scene-meta"><span>ПРОЛОГ</span><span>СЦЕНА {history.length + 1}</span></div><div className="portrait-placeholder" aria-hidden="true"><span>✦</span></div><div className="dialogue"><div className="speaker">{scene.speaker}</div><p>{scene.text}</p></div><div className="choices">{scene.choices.map(choice => <button className="choice-button" key={choice.label} onClick={() => choose(choice)}><span>{choice.label}</span><b>↗</b></button>)}</div></section>
-    <footer className="bottom-info"><span>ТВОЇ РІШЕННЯ ФОРМУЮТЬ ІСТОРІЮ</span><span>ПРАПОРЦІ: {flags.length}</span></footer>
+    <header className="topbar">
+      <a className="brand" href="./">RV<span>·</span></a>
+      <div className="top-actions">
+        <button className="quiet-button" onClick={save} disabled={!ready}>Зберегти</button>
+        <button className="menu-button" onClick={() => setMenuOpen(value => !value)} aria-expanded={menuOpen} aria-label="Відкрити меню">☰</button>
+      </div>
+    </header>
+    {menuOpen && <nav className="menu-panel">
+      <button onClick={save}>Зберегти прогрес</button>
+      <button onClick={showHistory}>Історія діалогів</button>
+      <button onClick={restart}>Почати спочатку</button>
+    </nav>}
+    <section className="hero">
+      <div className="eyebrow">INTERACTIVE VISUAL NOVEL</div>
+      <h1>REVERSE<br/><em>VILLAIN</em></h1>
+      <p className="tagline">Доля не написана наперед.</p>
+    </section>
+    <section className="story-card" aria-live="polite">
+      <div className="scene-meta"><span>{scene.chapterTitle.toLocaleUpperCase('uk-UA')}</span><span>СЦЕНА {state.history.length}</span></div>
+      <div className="portrait-placeholder" aria-hidden="true"><span>✦</span></div>
+      <div className="dialogue">
+        <div className="speaker">{scene.speaker}</div>
+        <p>{scene.text}</p>
+      </div>
+      <div className="choices">
+        {choices.map(choice => <button className="choice-button" key={choice.id} onClick={() => choose(choice)}>
+          <span>{choice.label}</span><b>↗</b>
+        </button>)}
+      </div>
+    </section>
+    <footer className="bottom-info">
+      <span>ТВОЇ РІШЕННЯ ФОРМУЮТЬ ІСТОРІЮ</span>
+      <span>ПРАПОРЦІ: {state.flags.length} · ЗВ’ЯЗКИ: {Object.keys(state.relationships).length}</span>
+    </footer>
   </main>
 }
