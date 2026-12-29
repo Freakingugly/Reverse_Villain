@@ -101,7 +101,7 @@ export default function App() {
     </section>
     <section className="story-card" aria-live="polite">
       <div className="scene-meta"><span>{scene.chapterTitle.toLocaleUpperCase('uk-UA')}</span><span>СЦЕНА {state.history.length}</span></div>
-      <div className={`portrait-placeholder scene-${scene.id}`} aria-hidden="true" style={{ backgroundImage: `linear-gradient(0deg, #10182799, #10182722), url("${scene.background ?? sceneBackgrounds[scene.id] ?? "./images/backgrounds/eirin-night.svg"}")` }}><img src={scenePortraits[scene.id] ?? characterPortraits[scene.character ?? 'kael'] ?? characterPortraits.kael} alt="" /><div className="portrait-shade" /></div>
+      <div className={`portrait-placeholder scene-${scene.id}`} aria-hidden="true" style={{ backgroundImage: `linear-gradient(0deg, #10182799, #10182722), url("${(scene.background ?? sceneBackgrounds[scene.id] ?? "/images/backgrounds/eirin-night.svg").replace("./", "/")}")` }}><img src={scenePortraits[scene.id] ?? characterPortraits[scene.character ?? 'kael'] ?? characterPortraits.kael} alt="" /><div className="portrait-shade" /></div>
       <div className="dialogue">
         <div className="speaker">{scene.speaker}</div>
         {scene.narration && <div className="narration-tag">{scene.narration === 'first-person' ? 'ВНУТРІШНІЙ МОНОЛОГ' : 'ОПОВІДЬ'}</div>}
@@ -112,11 +112,11 @@ export default function App() {
         <button className="choice-button" onClick={() => setBattleMode('match3')}><span>✦ Тактична головоломка «Три в ряд»</span><b>↗</b></button>
         <button className="choice-button" onClick={() => setBattleMode('classic')}><span>⚔️ Класичний тактичний бій</span><b>↗</b></button>
       </div>}
-      {scene.battle && battleMode === 'match3' && <Battle onComplete={(result) => {
+      {scene.battle && battleMode !== null && <Battle mode={battleMode} enemyName="Вартовий порожнечі" enemyImage="/images/characters/void-warden.svg" enemyDescription="Маска без обличчя, що копіює рухи Каеля." onComplete={(result) => {
         const continueChoice = choices[result === 'win' ? 0 : Math.min(1, choices.length - 1)]
         if (continueChoice) choose(continueChoice)
       }} />}
-      {(!scene.battle || battleMode === 'classic') && <div className="choices">
+      {!scene.battle && <div className="choices">
         {choices.map(choice => <button className="choice-button" key={choice.id} onClick={() => choose(choice)}>
           <span>{choice.label}</span><b>↗</b>
         </button>)}
