@@ -3,6 +3,8 @@ import { createInitialState, getAvailableChoices, getScene, makeChoice, recordCu
 import { deleteSave, loadGame, saveGame } from './engine/SaveManager'
 import type { StoryChoice, StoryState } from './types/story'
 
+const characterNames: Record<string, string> = { mira: 'Міра', trader: 'Торговець' }
+
 export default function App() {
   const [state, setState] = useState<StoryState>(() => recordCurrentScene(createInitialState()))
   const [menuOpen, setMenuOpen] = useState(false)
@@ -33,13 +35,13 @@ export default function App() {
   }
 
   const showHistory = () => {
-    const transcript = state.history.map(entry => `${entry.speaker}: ${entry.text}`).join('\\n\\n')
+    const transcript = state.history.map(entry => `${entry.speaker}: ${entry.text}`).join('\n\n')
     window.alert(transcript || 'Історія поки порожня.')
   }
 
   return <main className="app-shell">
     <header className="topbar">
-      <a className="brand" href="./">RV<span>·</span></a>
+      <a className="brand" href="./">AFTER<span>·</span>FATE</a>
       <div className="top-actions">
         <button className="quiet-button" onClick={save} disabled={!ready}>Зберегти</button>
         <button className="menu-button" onClick={() => setMenuOpen(value => !value)} aria-expanded={menuOpen} aria-label="Відкрити меню">☰</button>
@@ -51,15 +53,16 @@ export default function App() {
       <button onClick={restart}>Почати спочатку</button>
     </nav>}
     <section className="hero">
-      <div className="eyebrow">INTERACTIVE VISUAL NOVEL</div>
-      <h1>REVERSE<br/><em>VILLAIN</em></h1>
-      <p className="tagline">Доля не написана наперед.</p>
+      <div className="eyebrow">AN ORIGINAL INTERACTIVE VISUAL NOVEL</div>
+      <h1>ПІСЛЯ<br/><em>ПЕРЕРОДЖЕННЯ</em></h1>
+      <p className="tagline">Кожне повернення має свою ціну.</p>
     </section>
     <section className="story-card" aria-live="polite">
       <div className="scene-meta"><span>{scene.chapterTitle.toLocaleUpperCase('uk-UA')}</span><span>СЦЕНА {state.history.length}</span></div>
-      <div className="portrait-placeholder" aria-hidden="true"><span>✦</span></div>
+      <div className="portrait-placeholder" aria-hidden="true"><span>{scene.character ? '✧' : '◈'}</span></div>
       <div className="dialogue">
         <div className="speaker">{scene.speaker}</div>
+        {scene.narration && <div className="narration-tag">{scene.narration === 'first-person' ? 'ВНУТРІШНІЙ МОНОЛОГ' : 'ОПОВІДЬ'}</div>}
         <p>{scene.text}</p>
       </div>
       <div className="choices">
@@ -67,6 +70,16 @@ export default function App() {
           <span>{choice.label}</span><b>↗</b>
         </button>)}
       </div>
+    </section>
+    <section className="status-panel">
+      <div className="status-heading">ЗВ’ЯЗКИ ТА НАСЛІДКИ</div>
+      {Object.keys(state.relationships).length === 0
+        ? <p className="status-empty">Твої стосунки з персонажами ще тільки формуються.</p>
+        : Object.entries(state.relationships).map(([id, values]) => <div className="relationship" key={id}>
+          <strong>{characterNames[id] ?? id}</strong>
+          <span>Прихильність {values.affection} · Довіра {values.trust} · Близькість {values.closeness}</span>
+        </div>)}
+      <div className="fate-line">Збережені: {state.savedCharacters.length ? state.savedCharacters.map(id => characterNames[id] ?? id).join(', ') : 'поки ні'} · Втрачені: {state.lostCharacters.length ? state.lostCharacters.map(id => characterNames[id] ?? id).join(', ') : 'поки ні'}</div>
     </section>
     <footer className="bottom-info">
       <span>ТВОЇ РІШЕННЯ ФОРМУЮТЬ ІСТОРІЮ</span>
