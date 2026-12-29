@@ -407,14 +407,66 @@ export const story: Record<string, StoryScene> = {
     id: 'ending_mira', chapter: 21, chapterTitle: 'Фінал. Пам’ять двох', speaker: 'Міра', character: 'mira', background: './images/backgrounds/eirin-dawn.svg',
     text: 'Коли кристал згас, Міра вперше забула одну зі своїх попередніх смертей — і вперше змогла уявити майбутнє, якого не було в жодному циклі. Каель залишився поруч не як зброя й не як боржник, а як людина, що нарешті зробила власний вибір.',
     choices: [
-      { id: 'restart_mira', label: 'Почати нову історію з цим фіналом у пам’яті', next: 'opening', effect: { flag: 'ending_mira_seen' } },
+      { id: 'continue_mira_epilogue', label: 'Залишитися з Мірою та дізнатися, що прийшло після світанку', next: 'after_mira_ending', effect: { flag: 'ending_mira_seen' } },
+      { id: 'restart_mira', label: 'Почати нову історію', next: 'opening', effect: { flag: 'ending_mira_seen' } },
     ],
   },
   ending_free: {
     id: 'ending_free', chapter: 21, chapterTitle: 'Фінал. Місто без циклу', speaker: 'Каель', narration: 'first-person', background: './images/backgrounds/eirin-dawn.svg',
     text: 'Я знищив серце механізму й відпустив усі імена, які тримав у собі. Місто прокинулося без чужих спогадів. Міра стояла на мосту, але цього разу я не став просити її йти за мною. Вперше доля не знала мого наступного кроку.',
     choices: [
-      { id: 'restart_free', label: 'Почати нову історію з цим фіналом у пам’яті', next: 'opening', effect: { flag: 'ending_free_seen' } },
+      { id: 'continue_free_epilogue', label: 'Піти за невідомим голосом за межі міста', next: 'after_free_ending', effect: { flag: 'ending_free_seen' } },
+      { id: 'restart_free', label: 'Почати нову історію', next: 'opening', effect: { flag: 'ending_free_seen' } },
+    ],
+  },
+
+
+  after_mira_ending: {
+    id: 'after_mira_ending', chapter: 22, chapterTitle: 'Розділ 22. Те, що залишилося після світанку', speaker: 'Міра', character: 'mira', background: './images/backgrounds/eirin-dawn.svg',
+    text: 'Ми думали, що світанок поставив крапку. Та за три дні Міра прокинулася від голосу, який назвав її ім’ям із життя, якого вона ніколи не проживала. На зап’ясті з’явився новий знак — не той, що пов’язував її з Каелем, а чужий, холодний і майже прозорий. «Це не спогад, — прошепотіла вона. — Це попередження».',
+    choices: [
+      { id: 'mira_follow_signal', label: 'Разом простежити за новим знаком', next: 'chapter_twenty_two', effect: { character: 'mira', trust: 2, closeness: 1, flag: 'followed_new_mark' } },
+      { id: 'mira_hide_signal', label: 'Приховати знак і дати Мірі відпочити', next: 'chapter_twenty_two', effect: { character: 'mira', affection: 1, flag: 'hid_new_mark' } },
+    ],
+  },
+  after_free_ending: {
+    id: 'after_free_ending', chapter: 22, chapterTitle: 'Розділ 22. Голос за межею', speaker: 'Каель', narration: 'first-person', background: './images/backgrounds/eirin-dawn.svg',
+    text: 'Я пішов із міста, не озираючись. На третю ніч почув голос із порожнього дзвона, якого не могло існувати після знищення серця циклу. Він вимовив моє ім’я — не те, яке я носив, а те, що було до всіх повернень. Я зрозумів: цикл був лише замком. Хтось досі тримав ключ.',
+    choices: [
+      { id: 'free_follow_voice', label: 'Піти на голос і знайти власне перше ім’я', next: 'chapter_twenty_two', effect: { flag: 'followed_first_name' } },
+      { id: 'free_destroy_bell', label: 'Знищити дзвін, не дозволивши минулому повернутися', next: 'chapter_twenty_two', effect: { flag: 'destroyed_last_bell' } },
+    ],
+  },
+  chapter_twenty_two: {
+    id: 'chapter_twenty_two', chapter: 22, chapterTitle: 'Розділ 22. За межею циклу', speaker: 'Оповідач', narration: 'third-person', background: './images/backgrounds/echo-realm.svg',
+    text: 'За межами Ейріну простягалася рівнина, де не було ні тіней, ні вітру. Посеред неї стояв чорний обеліск із тисячами імен. Одне з них щойно проступило свіжим світлом — ім’я Каеля до першого переродження. Коли він торкнувся каменю, обеліск відповів ударом, від якого земля розійшлася навпіл.',
+    choices: [
+      { id: 'touch_obelisk', label: 'Прийняти виклик і торкнутися імені', next: 'chapter_twenty_three', effect: { flag: 'touched_first_name' } },
+      { id: 'break_obelisk', label: 'Розбити обеліск, поки він не відкрився повністю', next: 'chapter_twenty_three', effect: { flag: 'damaged_name_obelisk' } },
+    ],
+  },
+  chapter_twenty_three: {
+    id: 'chapter_twenty_three', battle: true, chapter: 23, chapterTitle: 'Розділ 23. Вартовий першого імені', speaker: 'Оповідач', narration: 'third-person', background: './images/backgrounds/echo-realm.svg',
+    text: 'З тріщини в обеліску вийшов вартовий, зібраний із уламків усіх попередніх Каелів. Він володів кожною технікою, яку герой колись забув, і рухався на мить швидше за нього. «Ти можеш забрати своє ім’я, — промовив вартовий, — але тоді мусиш довести, що більше не станеш чиєюсь зброєю».',
+    choices: [
+      { id: 'guard_break', label: 'Перемогти вартового власною силою', next: 'chapter_twenty_four', effect: { flag: 'defeated_first_name_guard' } },
+      { id: 'guard_disarm', label: 'Зламати його зброю й відмовитися від смертельного удару', next: 'chapter_twenty_four', effect: { flag: 'spared_first_name_guard' } },
+    ],
+  },
+  chapter_twenty_four: {
+    id: 'chapter_twenty_four', chapter: 24, chapterTitle: 'Розділ 24. Ім’я, яке обирають', speaker: 'Каель', narration: 'first-person', background: './images/backgrounds/eirin-core.svg',
+    text: 'За вартовим не було ні трону, ні бога, ні нового серця механізму. Лише кімната з одним дзеркалом. У ньому я побачив себе до першої смерті — не героя й не лиходія, а хлопця, який сам погодився стерти власне ім’я, аби зупинити війну. Тепер я міг повернути його, але разом із ним повернулася б і причина, через яку я все забув.',
+    choices: [
+      { id: 'take_name', label: 'Повернути своє перше ім’я та прийняти правду', next: 'chapter_twenty_five', effect: { flag: 'reclaimed_first_name' } },
+      { id: 'leave_name', label: 'Залишити минуле в дзеркалі й обрати себе теперішнього', next: 'chapter_twenty_five', effect: { flag: 'chose_present_self' } },
+    ],
+  },
+  chapter_twenty_five: {
+    id: 'chapter_twenty_five', chapter: 25, chapterTitle: 'Розділ 25. Після останньої смерті', speaker: 'Оповідач', narration: 'third-person', background: './images/backgrounds/eirin-dawn.svg',
+    text: 'Обеліск згас. Уперше жодне ім’я не було прив’язане до чужої долі, а жоден дзвін не кликав Каеля назад. На обрії з’явилося місто — не Ейрін, а місце, якого ще не було на жодній карті. Там починалася історія, яку ніхто не міг переписати за нього.',
+    choices: [
+      { id: 'new_life', label: 'Зробити перший крок у нове життя', next: 'opening', effect: { flag: 'after_fate_true_epilogue' } },
+      { id: 'stay_beyond', label: 'Залишитися за межею й стерегти шлях для інших', next: 'opening', effect: { flag: 'became_gatekeeper' } },
     ],
   },
 
