@@ -64,7 +64,7 @@ export default function App() {
     </section>
     <section className="story-card" aria-live="polite">
       <div className="scene-meta"><span>{scene.chapterTitle.toLocaleUpperCase('uk-UA')}</span><span>СЦЕНА {state.history.length}</span></div>
-      <div className={`portrait-placeholder scene-${scene.id}`} aria-hidden="true"><img src={characterPortraits[scene.character ?? 'kael'] ?? characterPortraits.kael} alt="" /><div className="portrait-shade" /></div>
+      <div className={`portrait-placeholder scene-${scene.id}`} aria-hidden="true" style={scene.background ? { backgroundImage: `linear-gradient(0deg, #10182799, #10182722), url("${scene.background}")` } : undefined}><img src={characterPortraits[scene.character ?? 'kael'] ?? characterPortraits.kael} alt="" /><div className="portrait-shade" /></div>
       <div className="dialogue">
         <div className="speaker">{scene.speaker}</div>
         {scene.narration && <div className="narration-tag">{scene.narration === 'first-person' ? 'ВНУТРІШНІЙ МОНОЛОГ' : 'ОПОВІДЬ'}</div>}
