@@ -165,7 +165,7 @@ export const story: Record<string, StoryScene> = {
     choices: [
       { id: 'chapter_three_continue', label: 'Продовжити історію', next: 'chapter_four', effect: { flag: 'chapter_three_unlocked' } },
     ],
-  },,
+  },
 
   chapter_four: {
     id: 'chapter_four', chapter: 4, chapterTitle: 'Розділ 4. Ім’я без обличчя', speaker: 'Міра', character: 'mira',
@@ -197,7 +197,7 @@ export const story: Record<string, StoryScene> = {
     choices: [
       { id: 'act_one_end', label: 'Увійти до храму й завершити перший акт', next: 'chapter_six', effect: { flag: 'act_one_complete' } },
     ],
-  },,
+  },
 
   chapter_six: {
     id: 'chapter_six', chapter: 6, chapterTitle: 'Розділ 6. Місто під містом', speaker: 'Оповідач', narration: 'third-person',
@@ -229,7 +229,7 @@ export const story: Record<string, StoryScene> = {
     choices: [
       { id: 'continue_debt', label: 'Дізнатися, хто виставив рахунок', next: 'chapter_eight', effect: { flag: 'chapter_seven_unlocked' } },
     ],
-  },,
+  },
 
   chapter_eight: {
     id: 'chapter_eight', chapter: 8, chapterTitle: 'Розділ 8. Сліди попелу', speaker: 'Каель', narration: 'first-person',
@@ -254,7 +254,7 @@ export const story: Record<string, StoryScene> = {
       { id: 'face_witness', label: 'Зустрітися зі свідком і почути його умови', next: 'chapter_ten', effect: { flag: 'met_old_witness' } },
       { id: 'protect_secret', label: 'Забрати Міру й не розкривати минуле', next: 'chapter_ten', effect: { character: 'mira', trust: 1, flag: 'protected_shared_secret' } },
     ],
-  },,
+  },
 
   chapter_ten: {
     id: 'chapter_ten', chapter: 10, chapterTitle: 'Розділ 10. Підміна', speaker: 'Незнайомець',
