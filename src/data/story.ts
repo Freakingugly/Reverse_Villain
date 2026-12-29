@@ -227,7 +227,32 @@ export const story: Record<string, StoryScene> = {
     id: 'chapter_seven', chapter: 7, chapterTitle: 'Розділ 7. Борги душі', speaker: 'Оповідач', narration: 'third-person',
     text: 'У підземному місті кожен мав борг, який не можна було сплатити грошима. Одні віддавали роки життя, інші — спогади, а дехто продавав можливість бути впізнаним близькими. Каель отримав перший рахунок за власне повернення.',
     choices: [
-      { id: 'continue_debt', label: 'Дізнатися, хто виставив рахунок', next: 'chapter_seven', effect: { flag: 'chapter_seven_unlocked' } },
+      { id: 'continue_debt', label: 'Дізнатися, хто виставив рахунок', next: 'chapter_eight', effect: { flag: 'chapter_seven_unlocked' } },
+    ],
+  },,
+
+  chapter_eight: {
+    id: 'chapter_eight', chapter: 8, chapterTitle: 'Розділ 8. Сліди попелу', speaker: 'Каель', narration: 'first-person',
+    text: 'Рахунок привів мене до кварталу, де будинки були вкриті сірим попелом, хоча пожежі тут не було вже десятиліттями. На кожних дверях я бачив знайомий знак. Міра знайшла серед попелу срібний ґудзик зі своєї старої форми.',
+    choices: [
+      { id: 'investigate_button', label: 'Запитати Міру, звідки в неї ця форма', next: 'chapter_eight_memory', effect: { character: 'mira', trust: 1, flag: 'asked_about_uniform' } },
+      { id: 'inspect_ash', label: 'Дослідити попіл і знайти джерело слідів', next: 'chapter_eight_memory', effect: { flag: 'tracked_ash_source' } },
+    ],
+  },
+  chapter_eight_memory: {
+    id: 'chapter_eight_memory', chapter: 8, chapterTitle: 'Розділ 8. Сліди попелу', speaker: 'Міра', character: 'mira',
+    text: '«Це форма з академії, якої більше не існує. Я носила її в житті, про яке ти не пам’ятаєш». Вона стиснула ґудзик у долоні. «Якщо ми підемо далі, доведеться побачити, ким ми були одне для одного до першої смерті».',
+    choices: [
+      { id: 'promise_together', label: 'Пообіцяти пройти це разом', next: 'chapter_nine', effect: { character: 'mira', affection: 1, trust: 2, closeness: 1, flag: 'promised_mira' } },
+      { id: 'ask_for_truth', label: 'Попросити її розповісти все зараз', next: 'chapter_nine', effect: { character: 'mira', trust: -1, flag: 'demanded_miras_truth' } },
+    ],
+  },
+  chapter_nine: {
+    id: 'chapter_nine', chapter: 9, chapterTitle: 'Розділ 9. Чужа обіцянка', speaker: 'Оповідач', narration: 'third-person',
+    text: 'У глибині кварталу на них чекала людина, яка знала обіцянку, дану Каелем у попередньому житті. Вона назвала її з точністю до слова. Тепер навіть Міра не могла заперечувати: хтось зберігав усі версії їхньої історії.',
+    choices: [
+      { id: 'face_witness', label: 'Зустрітися зі свідком і почути його умови', next: 'chapter_nine', effect: { flag: 'met_old_witness' } },
+      { id: 'protect_secret', label: 'Забрати Міру й не розкривати минуле', next: 'chapter_nine', effect: { character: 'mira', trust: 1, flag: 'protected_shared_secret' } },
     ],
   },
 }
