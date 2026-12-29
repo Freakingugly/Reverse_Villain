@@ -5,7 +5,7 @@ import type { StoryChoice, StoryState } from './types/story'
 import Battle from './components/Battle'
 
 const characterNames: Record<string, string> = { mira: 'Міра', trader: 'Торговець' }
-const characterPortraits: Record<string, string> = { mira: './images/characters/mira-neutral.svg', kael: './images/characters/kael-neutral.svg' }
+const characterPortraits: Record<string, string> = { mira: './images/characters/mira-neutral.svg', trader: './images/characters/trader.svg', kael: './images/characters/kael-neutral.svg' }
 const scenePortraits: Record<string, string> = {
   mira_gate: './images/characters/mira-neutral.svg',
   mira_courtyard: './images/characters/mira-neutral.svg',
