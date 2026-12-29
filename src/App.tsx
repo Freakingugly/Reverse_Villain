@@ -5,21 +5,21 @@ import type { StoryChoice, StoryState } from './types/story'
 import Battle from './components/Battle'
 
 const characterNames: Record<string, string> = { mira: 'Міра', trader: 'Торговець' }
-const characterPortraits: Record<string, string> = { mira: './images/characters/mira-neutral.svg', trader: './images/characters/trader.svg', kael: './images/characters/kael-neutral.svg' }
+const characterPortraits: Record<string, string> = { mira: './images/characters/mira-main.webp', trader: './images/characters/trader.svg', kael: './images/characters/kael-main.webp' }
 const scenePortraits: Record<string, string> = {
-  mira_gate: './images/characters/mira-neutral.svg',
-  mira_courtyard: './images/characters/mira-neutral.svg',
-  rooftop: './images/characters/mira-neutral.svg',
-  truth: './images/characters/mira-neutral.svg',
-  chapter_four: './images/characters/mira-sad.svg',
-  chapter_four_confession: './images/characters/mira-sad.svg',
-  chapter_eight_memory: './images/characters/mira-sad.svg',
-  chapter_nineteen: './images/characters/mira-neutral.svg',
-  ending_mira: './images/characters/mira-smile.svg',
-  route_academy_12: './images/characters/mira-neutral.svg',
-  chapter_fifteen_convergence: './images/characters/kael-angry.svg',
-  chapter_seventeen: './images/characters/kael-angry.svg',
-  ending_free: './images/characters/kael-smile.svg',
+  mira_gate: './images/characters/mira-main.webp',
+  mira_courtyard: './images/characters/mira-main.webp',
+  rooftop: './images/characters/mira-main.webp',
+  truth: './images/characters/mira-main.webp',
+  chapter_four: './images/characters/mira-main.webp',
+  chapter_four_confession: './images/characters/mira-main.webp',
+  chapter_eight_memory: './images/characters/mira-main.webp',
+  chapter_nineteen: './images/characters/mira-main.webp',
+  ending_mira: './images/characters/mira-main.webp',
+  route_academy_12: './images/characters/mira-main.webp',
+  chapter_fifteen_convergence: './images/characters/kael-main.webp',
+  chapter_seventeen: './images/characters/kael-main.webp',
+  ending_free: './images/characters/kael-main.webp',
 }
 
 export default function App() {
