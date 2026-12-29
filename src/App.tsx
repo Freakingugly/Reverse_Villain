@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { createInitialState, getAvailableChoices, getScene, makeChoice, recordCurrentScene } from './engine/StoryEngine'
 import { deleteSave, loadGame, saveGame } from './engine/SaveManager'
 import type { StoryChoice, StoryState } from './types/story'
+import Battle from './components/Battle'
 
 const characterNames: Record<string, string> = { mira: 'Міра', trader: 'Торговець' }
 const characterPortraits: Record<string, string> = { mira: './images/characters/mira.svg', kael: './images/characters/kael.svg' }
@@ -10,8 +11,11 @@ export default function App() {
   const [state, setState] = useState<StoryState>(() => recordCurrentScene(createInitialState()))
   const [menuOpen, setMenuOpen] = useState(false)
   const [ready, setReady] = useState(false)
+  const [battleMode, setBattleMode] = useState<'classic' | 'match3' | null>(null)
   const scene = getScene(state.sceneId)
   const choices = getAvailableChoices(scene, state)
+
+  useEffect(() => { setBattleMode(null) }, [scene.id])
 
   useEffect(() => {
     const saved = loadGame()
@@ -66,11 +70,20 @@ export default function App() {
         {scene.narration && <div className="narration-tag">{scene.narration === 'first-person' ? 'ВНУТРІШНІЙ МОНОЛОГ' : 'ОПОВІДЬ'}</div>}
         <p>{scene.text}</p>
       </div>
-      <div className="choices">
+      {scene.battle && battleMode === null && <div className="battle-methods">
+        <div className="battle-method-title">ОБЕРИ СПОСІБ БОЮ</div>
+        <button className="choice-button" onClick={() => setBattleMode('match3')}><span>✦ Тактична головоломка «Три в ряд»</span><b>↗</b></button>
+        <button className="choice-button" onClick={() => setBattleMode('classic')}><span>⚔️ Класичний тактичний бій</span><b>↗</b></button>
+      </div>}
+      {scene.battle && battleMode === 'match3' && <Battle onComplete={() => {
+        const continueChoice = choices.find(choice => choice.id === 'analyze') ?? choices[0]
+        if (continueChoice) choose(continueChoice)
+      }} />}
+      {(!scene.battle || battleMode === 'classic') && <div className="choices">
         {choices.map(choice => <button className="choice-button" key={choice.id} onClick={() => choose(choice)}>
           <span>{choice.label}</span><b>↗</b>
         </button>)}
-      </div>
+      </div>}
     </section>
     <section className="status-panel">
       <div className="status-heading">ЗВ’ЯЗКИ ТА НАСЛІДКИ</div>
