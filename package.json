@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "build": "tsc -b && vite build --mode cloudflare",
+    "preview": "vite preview",
+    "build:github": "tsc -b && vite build --mode github-pages"
   },
   "dependencies": {
     "react": "^19.0.0",
