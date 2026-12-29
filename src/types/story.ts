@@ -1,4 +1,4 @@
-export type CharacterId = 'unknown' | 'jungwoo'
+export type CharacterId = 'mira' | 'trader'
 
 export interface Relationship {
   affection: number
