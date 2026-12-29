@@ -160,10 +160,11 @@ export const story: Record<string, StoryScene> = {
     ],
   },
   chapter_three: {
-    id: 'chapter_three', chapter: 3, chapterTitle: 'Розділ 3. Дзеркало намірів', speaker: 'Оповідач', narration: 'third-person',
-    text: 'Коли світанок торкнувся руїн, Каель побачив на власній руці новий знак. Тепер він знав: його повернення пов’язане не лише з минулим, а й з майбутнім, яке ще можна змінити. Та хтось уже почав полювання.',
+    id: 'chapter_three', battle: true, chapter: 3, chapterTitle: 'Розділ 3. Дзеркало намірів', speaker: 'Оповідач', narration: 'third-person',
+    text: 'Коли світанок торкнувся руїн, Каель побачив на власній руці новий знак. Із туману вийшли троє мисливців у масках — їм потрібен був знак на його долоні. Перший кинувся на Міру, другий перекрив шлях до мосту, а третій почав формулу, що глушила магію. Полювання почалося.',
     choices: [
-      { id: 'chapter_three_continue', label: 'Продовжити історію', next: 'chapter_four', effect: { flag: 'chapter_three_unlocked' } },
+      { id: 'chapter_three_protect', label: 'Прикрити Міру й прорватися крізь мисливців', next: 'chapter_four', effect: { flag: 'protected_mira_from_hunters', character: 'mira', trust: 2, affection: 1 } },
+      { id: 'chapter_three_break_seal', label: 'Зламати магічну печать і ризикнути силою', next: 'chapter_four', effect: { flag: 'broke_hunters_seal' } },
     ],
   },
 
@@ -248,11 +249,11 @@ export const story: Record<string, StoryScene> = {
     ],
   },
   chapter_nine: {
-    id: 'chapter_nine', chapter: 9, chapterTitle: 'Розділ 9. Чужа обіцянка', speaker: 'Оповідач', narration: 'third-person',
-    text: 'У глибині кварталу на них чекала людина, яка знала обіцянку, дану Каелем у попередньому житті. Вона назвала її з точністю до слова. Тепер навіть Міра не могла заперечувати: хтось зберігав усі версії їхньої історії.',
+    id: 'chapter_nine', battle: true, chapter: 9, chapterTitle: 'Розділ 9. Чужа обіцянка', speaker: 'Оповідач', narration: 'third-person', background: './images/backgrounds/debt-vault.svg',
+    text: 'У глибині кварталу на них чекала людина, яка знала обіцянку, дану Каелем у попередньому житті. Коли Каель попросив назвати джерело, незнайомець розірвав власну шкіру — під нею виявилася маска з чорного скла. Зі стін піднялися тіні боржників. «Обіцянка належить мені. А ти — її застава».',
     choices: [
-      { id: 'face_witness', label: 'Зустрітися зі свідком і почути його умови', next: 'chapter_ten', effect: { flag: 'met_old_witness' } },
-      { id: 'protect_secret', label: 'Забрати Міру й не розкривати минуле', next: 'chapter_ten', effect: { character: 'mira', trust: 1, flag: 'protected_shared_secret' } },
+      { id: 'face_witness', label: 'Відбити атаку й узяти незнайомця живим', next: 'chapter_ten', effect: { flag: 'captured_memory_keeper' } },
+      { id: 'protect_secret', label: 'Знищити маску, навіть якщо зникне частина спогадів', next: 'chapter_ten', effect: { character: 'mira', trust: 1, flag: 'destroyed_memory_mask' } },
     ],
   },
 
@@ -316,11 +317,11 @@ export const story: Record<string, StoryScene> = {
     ],
   },
   route_market_14: {
-    id: 'route_market_14', chapter: 14, chapterTitle: 'Розділ 14. Покупець долі', speaker: 'Оповідач', narration: 'third-person', background: './images/backgrounds/debt-vault.svg',
-    text: 'Сліди привели до аукціону, де лоти виставлялися ще до народження покупців. На помості лежала пам’ять про сьому смерть Каеля. За неї торгували двоє: людина з обличчям Міри та істота, що говорила голосом самого Каеля.',
+    id: 'route_market_14', battle: true, chapter: 14, chapterTitle: 'Розділ 14. Покупець долі', speaker: 'Оповідач', narration: 'third-person', background: './images/backgrounds/debt-vault.svg',
+    text: 'Сліди привели до аукціону, де лоти виставлялися ще до народження покупців. Коли Каель наблизився до пам’яті про сьому смерть, торги зірвалися: охоронці в масках замкнули зал, а істота з його голосом стрибнула з помосту. Тепер за лот доведеться битися.',
     choices: [
-      { id: 'market_bid', label: 'Зробити ставку й викрити покупця', next: 'chapter_fifteen_convergence', effect: { flag: 'market_exposed_buyer' } },
-      { id: 'market_steal', label: 'Викрасти лот і зникнути з аукціону', next: 'chapter_fifteen_convergence', effect: { flag: 'market_stole_memory' } },
+      { id: 'market_bid', label: 'Пробитися до помосту й викрити покупця', next: 'chapter_fifteen_convergence', effect: { flag: 'market_exposed_buyer' } },
+      { id: 'market_steal', label: 'Викрасти лот під час сутички й вирватися назовні', next: 'chapter_fifteen_convergence', effect: { flag: 'market_stole_memory' } },
     ],
   },
   route_tower_12: {
@@ -340,11 +341,11 @@ export const story: Record<string, StoryScene> = {
     ],
   },
   route_tower_14: {
-    id: 'route_tower_14', chapter: 14, chapterTitle: 'Розділ 14. Той, хто дзвонить', speaker: 'Оповідач', narration: 'third-person', background: './images/backgrounds/echo-realm.svg',
-    text: 'На останній вулиці стояв дзвонар без обличчя. Він тримав мотузку, що тягнулася крізь небо до серця Ейріну. «Ти нарешті прийшов, — промовив він. — Тепер виріши, чи має місто пам’ятати всі твої смерті».',
+    id: 'route_tower_14', battle: true, chapter: 14, chapterTitle: 'Розділ 14. Той, хто дзвонить', speaker: 'Оповідач', narration: 'third-person', background: './images/backgrounds/echo-realm.svg',
+    text: 'На останній вулиці стояв дзвонар без обличчя. Коли Каель простягнув руку до мотузки, дзвонар смикнув її — і сім відлунь матеріалізувалися в озброєних двійників. «Ти нарешті прийшов. Але місто не відпустить тебе без останнього випробування».',
     choices: [
-      { id: 'tower_cut_rope', label: 'Перерізати мотузку й звільнити місто', next: 'chapter_fifteen_convergence', effect: { flag: 'tower_freed_city' } },
-      { id: 'tower_take_rope', label: 'Взяти мотузку у власні руки', next: 'chapter_fifteen_convergence', effect: { flag: 'tower_claimed_bell' } },
+      { id: 'tower_cut_rope', label: 'Перерізати мотузку крізь опір семи відлунь', next: 'chapter_fifteen_convergence', effect: { flag: 'tower_freed_city' } },
+      { id: 'tower_take_rope', label: 'Підкорити дзвонаря й забрати мотузку собі', next: 'chapter_fifteen_convergence', effect: { flag: 'tower_claimed_bell' } },
     ],
   },
   chapter_fifteen_convergence: {
