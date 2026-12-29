@@ -1,4 +1,4 @@
-name: Validate game build
+name: Deploy game to Cloudflare Workers
 on:
   push:
     branches: [main]
@@ -6,15 +6,25 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: build-validation
-  cancel-in-progress: true
+  group: cloudflare-deploy
+  cancel-in-progress: false
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
-      - run: npm run build:github
+      - name: Install dependencies
+        run: npm install
+      - name: Build game
+        run: npm run build
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
