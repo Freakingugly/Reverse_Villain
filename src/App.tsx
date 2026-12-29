@@ -75,8 +75,8 @@ export default function App() {
         <button className="choice-button" onClick={() => setBattleMode('match3')}><span>✦ Тактична головоломка «Три в ряд»</span><b>↗</b></button>
         <button className="choice-button" onClick={() => setBattleMode('classic')}><span>⚔️ Класичний тактичний бій</span><b>↗</b></button>
       </div>}
-      {scene.battle && battleMode === 'match3' && <Battle onComplete={() => {
-        const continueChoice = choices.find(choice => choice.id === 'analyze') ?? choices[0]
+      {scene.battle && battleMode === 'match3' && <Battle onComplete={(result) => {
+        const continueChoice = choices.find(choice => choice.id === (result === 'win' ? 'strike' : 'defend')) ?? choices[0]
         if (continueChoice) choose(continueChoice)
       }} />}
       {(!scene.battle || battleMode === 'classic') && <div className="choices">
