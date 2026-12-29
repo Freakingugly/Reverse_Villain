@@ -23,6 +23,9 @@ const sceneBackgrounds: Record<string, string> = {
   chapter_eight: './images/backgrounds/academy-ruins.svg', chapter_eight_memory: './images/backgrounds/academy-archive.svg',
   chapter_nine: './images/backgrounds/debt-vault.svg', chapter_ten: './images/backgrounds/echo-realm.svg',
   chapter_eleven: './images/backgrounds/echo-realm.svg',
+  after_mira_ending: './images/backgrounds/eirin-dawn.svg', after_free_ending: './images/backgrounds/eirin-dawn.svg',
+  chapter_twenty_two: './images/backgrounds/echo-realm.svg', chapter_twenty_three: './images/backgrounds/echo-realm.svg',
+  chapter_twenty_four: './images/backgrounds/eirin-core.svg', chapter_twenty_five: './images/backgrounds/eirin-dawn.svg',
 }
 const characterPortraits: Record<string, string> = { mira: './images/characters/mira-main.webp', trader: './images/characters/trader.svg', kael: './images/characters/kael-main.webp' }
 const scenePortraits: Record<string, string> = {
