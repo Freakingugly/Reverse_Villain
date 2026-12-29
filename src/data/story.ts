@@ -141,7 +141,7 @@ export const story: Record<string, StoryScene> = {
       { id: 'archive_path', label: 'Дослідити підземний архів', next: 'chapter_two_archive', effect: { flag: 'ch2_archive_path' } },
       { id: 'ruins_path', label: 'Піти коротшим шляхом крізь руїни', next: 'chapter_two_ruins', effect: { flag: 'ch2_ruins_path' } },
     ],
-  },,
+  },
 
   chapter_two_archive: {
     id: 'chapter_two_archive', chapter: 2, chapterTitle: 'Розділ 2. Ціна пам’яті', speaker: 'Каель', narration: 'first-person',
@@ -163,7 +163,39 @@ export const story: Record<string, StoryScene> = {
     id: 'chapter_three', chapter: 3, chapterTitle: 'Розділ 3. Дзеркало намірів', speaker: 'Оповідач', narration: 'third-person',
     text: 'Коли світанок торкнувся руїн, Каель побачив на власній руці новий знак. Тепер він знав: його повернення пов’язане не лише з минулим, а й з майбутнім, яке ще можна змінити. Та хтось уже почав полювання.',
     choices: [
-      { id: 'chapter_three_continue', label: 'Продовжити історію', next: 'chapter_three', effect: { flag: 'chapter_three_unlocked' } },
+      { id: 'chapter_three_continue', label: 'Продовжити історію', next: 'chapter_four', effect: { flag: 'chapter_three_unlocked' } },
+    ],
+  },,
+
+  chapter_four: {
+    id: 'chapter_four', chapter: 4, chapterTitle: 'Розділ 4. Ім’я без обличчя', speaker: 'Міра', character: 'mira',
+    text: '«Є ще одна річ, яку я приховувала», — Міра зняла рукавичку. На її зап’ясті був такий самий знак, як у Каеля. «Я теж поверталася. Просто пам’ятаю кожне своє життя». Вона вперше відвела погляд.',
+    choices: [
+      { id: 'ask_about_lives', label: 'Попросити розповісти про її попередні життя', next: 'chapter_four_confession', effect: { character: 'mira', trust: 2, closeness: 1, flag: 'asked_miras_past' } },
+      { id: 'give_space', label: 'Не тиснути й дати їй час', next: 'chapter_four_confession', effect: { character: 'mira', affection: 1, trust: 1, flag: 'gave_mira_space' } },
+    ],
+  },
+  chapter_four_confession: {
+    id: 'chapter_four_confession', chapter: 4, chapterTitle: 'Розділ 4. Ім’я без обличчя', speaker: 'Каель', narration: 'first-person',
+    text: 'Я хотів поставити ще десятки запитань, але зрозумів: якщо ми хочемо дістатися правди, доведеться навчитися довіряти одне одному. Десь далеко пролунав дзвін — той самий звук, який я чув перед смертю.',
+    choices: [
+      { id: 'follow_bell', label: 'Іти на звук дзвону разом із Мірою', next: 'chapter_five', effect: { character: 'mira', trust: 1, closeness: 1, flag: 'followed_bell_together' } },
+      { id: 'split_up', label: 'Розділитися, щоб швидше знайти джерело', next: 'chapter_five', effect: { flag: 'split_from_mira' } },
+    ],
+  },
+  chapter_five: {
+    id: 'chapter_five', chapter: 5, chapterTitle: 'Розділ 5. Той, хто пам’ятає', speaker: 'Оповідач', narration: 'third-person',
+    text: 'На порозі покинутого храму стояв чоловік, чиє обличчя Каель бачив у власних уривчастих снах. Незнайомець назвав його справжнє ім’я — те, якого не було навіть у спогадах самого Каеля. Перша частина таємниці нарешті мала свідка.',
+    choices: [
+      { id: 'confront_stranger', label: 'Вимагати від незнайомця пояснень', next: 'chapter_five_reveal', effect: { flag: 'confronted_memory_keeper' } },
+      { id: 'listen_stranger', label: 'Дозволити йому розповісти свою версію', next: 'chapter_five_reveal', effect: { character: 'mira', trust: 1, flag: 'heard_memory_keeper' } },
+    ],
+  },
+  chapter_five_reveal: {
+    id: 'chapter_five_reveal', chapter: 5, chapterTitle: 'Розділ 5. Той, хто пам’ятає', speaker: 'Незнайомець',
+    text: '«Ти не був героєм тієї війни, Каелю. Ти був її останньою зброєю». За спиною незнайомця розчинилися двері храму. За ними чекали відповіді — і перша справжня ціна повернення.',
+    choices: [
+      { id: 'act_one_end', label: 'Увійти до храму й завершити перший акт', next: 'chapter_five_reveal', effect: { flag: 'act_one_complete' } },
     ],
   },
 }
